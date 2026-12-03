@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom oder Wasser: Mitmachen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly companion to the projector show, used one-handed on a phone
+   IDEA the same board folder, pocket edition: three tabs to calculate, decide and test yourself
+   PICTURE the live result first: cost per kWh and bars, the scoring result, the quiz card
+   COLOUR deep Isar green header, white body, water teal vs signal orange
+   TYPE Barlow Semi Condensed + Barlow
+   LAYOUT sticky header with three tabs; result on top, controls below; two columns on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1716);--ink:light-dark(#13201f,#e6eeec);--mute:light-dark(#4b5c59,#a3b5b1);--line:light-dark(#d6e0de,#2b3c3a);--panel:light-dark(#eff5f4,#16221f);--deep:#0e3d3b;--water:light-dark(#0b7a80,#3cc2c5);--atom:light-dark(#c4421a,#ff7d4a);--good:light-dark(#1d7a3e,#5fd08a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
+h3{font-size:20px;margin-bottom:4px}
+p{margin:0 0 10px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(4vw,16px) 40px}
+.lead{color:var(--mute);font-size:17px;max-width:60ch}
+.small{font-size:13.5px;color:var(--mute)}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#eef6f4}
+header .top{display:flex;justify-content:space-between;align-items:center;padding:10px max(4vw,16px) 4px;max-width:1100px;margin:0 auto}
+header b{font:700 20px "Barlow Semi Condensed"}
+header .top a{font-size:14px;color:#bcd5d0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.tabs a{text-align:center;text-decoration:none;padding:12px 4px;font-weight:600;border-bottom:4px solid transparent;opacity:.8}
+.tabs a[aria-current=page]{opacity:1;border-bottom-color:#9fe0d8}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big div{border-left:5px solid;padding-left:10px}
+.big .a{border-color:var(--atom)}.big .w{border-color:var(--water)}
+.big strong{display:block;font:700 clamp(36px,9vw,52px)/1 "Barlow Semi Condensed";white-space:nowrap}
+.big span{font-size:13.5px;color:var(--mute)}
+.srow{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.6em;gap:8px;align-items:center;margin:9px 0}
+.track{position:relative;height:28px;display:flex;background:var(--panel);border-radius:4px}
+.seg{height:100%;transition:width .25s}
+.mk{position:absolute;top:-4px;bottom:-4px;width:0;border-left:3px dashed var(--ink)}
+.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:6px 14px 14px;margin:0 0 12px}
+legend{font-weight:600;padding:0 6px}
+legend.a{color:var(--atom)}legend.w{color:var(--water)}
+.sl{display:grid;margin-top:8px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.sl output{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.sl small{color:var(--mute);font-size:13px}
+input[type=range]{width:100%;height:34px;accent-color:var(--ink);margin:0}
+fieldset.a input{accent-color:var(--atom)}fieldset.w input{accent-color:var(--water)}
+.fix{font-size:13px;color:var(--mute);margin:8px 0 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num{font-weight:600}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--deep);color:#e8f3f0;white-space:nowrap;vertical-align:1px}
+.tag.o{background:#6b5a1e}.tag.l{background:#1d6b3a}.tag.s{background:#3b4f8f}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.note{margin-top:12px;padding:10px 12px;background:var(--panel);border-radius:8px;font-size:15px}
+.note p{margin:3px 0}
+button{font:inherit;font-weight:500;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.btn{background:var(--deep);color:#fff;border-color:var(--deep)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.crit td .crow{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:4px 8px;align-items:center}
+.crit td .crow input{grid-column:1/-1;grid-row:2;height:30px}
+.crit td .crow output{font-weight:600;text-align:right}
+td.n{text-align:center;font:700 22px/1 "Barlow Semi Condensed";white-space:nowrap;width:5.5em}
+td.n small{display:block;font:400 11.5px/1.25 Barlow;color:var(--mute);margin-top:3px;white-space:normal}
+td.na{color:var(--atom)}td.nw{color:var(--water)}
+.win{font:700 clamp(26px,6vw,34px)/1.1 "Barlow Semi Condensed"}
+.dims{display:grid;gap:4px;margin-top:12px}
+.dims .d{display:grid;grid-template-columns:6.5em 1fr 1fr;gap:6px;align-items:center;font-size:13.5px}
+.dims .t{height:12px;background:var(--panel);border-radius:3px}
+.dims .t i{display:block;height:100%;border-radius:3px}
+.qprog{display:flex;gap:4px;margin:10px 0 14px}
+.qprog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.qprog i.ok{background:var(--good)}.qprog i.no{background:var(--bad)}.qprog i.cur{background:var(--ink)}
+.qq{font:700 clamp(22px,5vw,30px)/1.2 "Barlow Semi Condensed";margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{border-radius:12px;text-align:left;padding:12px 14px;font-size:17px;min-height:56px;border-width:2px}
+.opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 15%,var(--bg))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.expl{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.qres{text-align:center;padding:20px 0}
+.qres strong{display:block;font:700 clamp(64px,18vw,96px)/1 "Barlow Semi Condensed"}
+.src{padding-left:20px;font-size:14.5px}
+.src li{margin-bottom:8px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(min-width:761px){.res{position:sticky;top:110px}.opts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><b>Atom oder Wasser? Mitmachen</b><a href="../">Zur Präsentation</a></div>
+ <nav class="tabs" aria-label="Bereiche"><a href="#rechner">Rechner</a><a href="#entscheidung">Entscheiden</a><a href="#quiz">Quiz</a><a href="#infos">Infos</a></nav>
+</header>
+
+<main class="wrap">
+<section id="p-rechner">
+ <h2>Lohnt sich das Kraftwerk?</h2>
+ <p class="lead">Ein Energieversorger investiert 1 Milliarde Euro. Stellen Sie die Werte ein, alle Kennzahlen ändern sich sofort.</p>
+ <div class="grid">
+  <div class="res">
+   <div class="box">
+    <div class="big"><div class="a"><strong id="ka">–</strong><span>ct je kWh, Atomkraft</span></div><div class="w"><strong id="kw">–</strong><span>ct je kWh, Wasserkraft</span></div></div>
+    <div id="bars" style="margin-top:8px"></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>Kapital und Bauzinsen</span><span><i style="background:color-mix(in srgb,var(--ink) 45%,var(--bg))"></i>Betrieb</span><span><i style="background:color-mix(in srgb,var(--ink) 22%,var(--bg))"></i>Brennstoff, Entsorgung</span><span>┆ Strompreis</span></div>
+   </div>
+   <div class="box" style="margin-top:12px">
+    <table><thead><tr><th>Kennzahl</th><th class="num" style="color:var(--atom)">Atom</th><th class="num" style="color:var(--water)">Wasser</th></tr></thead><tbody id="kz"></tbody></table>
+    <div class="note" id="verdict"></div>
+   </div>
+  </div>
+  <div>
+   <fieldset><legend>Für beide Kraftwerke</legend><div id="ctl-g"></div></fieldset>
+   <fieldset class="a"><legend class="a">Kernkraftwerk (Neubau)</legend><div id="ctl-a"></div><p class="fix">Fest: 60 Jahre Laufzeit, 7.800 Volllaststunden, Betrieb 120 €/kW im Jahr, Brennstoff 10 €/MWh.</p></fieldset>
+   <fieldset class="w"><legend class="w">Laufwasserkraftwerk (Neubau)</legend><div id="ctl-w"></div><p class="fix">Fest: 80 Jahre Laufzeit, 4 Jahre Bauzeit, Betrieb 1,5 % der Investition im Jahr, kein Brennstoff. Laut Uniper sind 86 % ihres Wasserkraftstroms nicht EEG-förderfähig, Erlös ist vor allem der Börsenpreis.</p></fieldset>
+   <button type="button" id="reset">Werte zurücksetzen</button>
+  </div>
+ </div>
+ <details>
+  <summary>So rechnen wir</summary>
+  <p><b>Statisch (12. Klasse):</b> Kosten pro Jahr = Abschreibung + kalkulatorische Zinsen auf das halbe Kapital + Betrieb + Brennstoff und Entsorgung. Gewinn = Erlöse − Kosten. Rentabilität = (Gewinn + Zinsen) ÷ durchschnittliches Kapital. Amortisation = Investition ÷ (Gewinn + Abschreibung).</p>
+  <p><b>Dynamisch (13. Klasse):</b> Während der Bauzeit wächst die Investition um Bauzinsen. Der Kapitalwert zinst alle Überschüsse auf die Inbetriebnahme ab und zieht die Investition ab. Die Stromgestehungskosten verteilen die Investition mit dem Annuitätenfaktor auf alle Jahre.</p>
+  <p>Startwerte sind Annahmen für ein Beispiel innerhalb der Spannen der OECD/NEA.</p>
+ </details>
+</section>
+
+<section id="p-entscheidung" hidden>
+ <h2>Nutzwertanalyse: Was ist Ihnen wichtig?</h2>
+ <p class="lead">Wählen Sie ein Profil oder gewichten Sie selbst (0 bis 5). Die Punkte 1 bis 10 sind eine Beispielbewertung auf Basis unserer Quellen und der Expertenbefragung. Die Kosten kommen aus dem Rechner.</p>
+ <div class="presets" id="presets"></div>
+ <div class="grid">
+  <div class="res box" aria-live="polite">
+   <div class="win" id="win">–</div><p id="winsub" class="small"></p>
+   <div id="score"></div><div class="dims" id="dims"></div>
+  </div>
+  <table class="crit"><thead><tr><th>Kriterium und Gewicht</th><th style="text-align:center">Atom</th><th style="text-align:center">Wasser</th></tr></thead><tbody id="crit"></tbody></table>
+ </div>
+</section>
+
+<section id="p-quiz" hidden>
+ <h2>Quiz: Energie und BWL</h2>
+ <div id="quizbox"></div>
+</section>
+
+<section id="p-infos" hidden>
+ <h2>Über das Projekt</h2>
+ <p class="lead">Ein Projekt zum Tag der offenen Tür an der FOS/BOS. Es verbindet zwei aktuelle Seminararbeiten im Fach Wirtschaft mit dem neuen Fach Betriebswirtschaftslehre: Investitionsrechnung, Nutzwertanalyse und Nachhaltigkeit.</p>
+ <h3 style="margin-top:18px">Unsere Expertenbefragung</h3>
+ <p>Sechs gleiche Fragen zu Endlager, Uran, Kühlung, Kosten, Strommenge und Laufzeitverlängerung gingen an das <b>Umweltbundesamt</b> (Bundesbehörde) und an <b>Kerntechnik Deutschland e.&nbsp;V.</b> (Branchenverband). Einig sind sich beide: Bau und Finanzierung dominieren die Kosten, Uran wird nicht bald knapp, und hochradioaktiver Abfall gehört tief in stabiles Gestein. Uneinig sind sie bei der Rolle der Kernenergie in Deutschland.</p>
+ <h3 style="margin-top:18px">Quellen</h3>
+ <ol class="src">
+  <li>Umweltbundesamt: Fachliche Antworten auf unseren Fragebogen, Stand 1. Dezember 2026</li>
+  <li>Kerntechnik Deutschland e. V. (KernD): Antworten auf unseren Fragebogen, 2026</li>
+  <li><a href="https://www.base.bund.de/">BASE</a> und <a href="https://www.bge.de/">BGE</a>: radioaktive Abfälle, Mengen und Wärmeentwicklung</li>
+  <li><a href="https://www.bund.net/">BUND</a>: Atommüll in Deutschland</li>
+  <li><a href="https://www.oecd-nea.org/">OECD/NEA und IAEA: Uranium 2026 (Red Book)</a></li>
+  <li><a href="https://world-nuclear.org/">World Nuclear Association</a>: Uranabbau und Sanierung (Branchenverband)</li>
+  <li><a href="https://www.quarks.de/">Quarks</a>: Uran als Rohstoff</li>
+  <li><a href="https://www.bfs.de/">Bundesamt für Strahlenschutz</a>: Strahlung und ihre Wirkung</li>
+  <li><a href="https://www.uniper.energy/de/deutschland/wasserkraft-deutschland/kraftwerksgruppe-main">Uniper: Kraftwerksgruppe Main</a>, mit Broschüre</li>
+  <li><a href="https://www.uniper.energy/de/biodiversitaet">Uniper: Biodiversität</a> (Kosten von „Catch &amp; Carry“)</li>
+  <li><a href="https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/nutzung-der-wasserkraft">Umweltbundesamt: Nutzung der Wasserkraft</a></li>
+  <li><a href="https://igb-berlin.de/en/node/11019">Radinger et al. (2022): Fischsterblichkeit an Turbinen</a></li>
+  <li><a href="https://www.stadt-und-werk.de/meldung_24375_Main-Kraftwerk+Rothenfels+wird+modernisiert.html">Stadt+Werk (2016)</a> und <a href="https://www.kerstin-celina.de/ludwig-hartmann-besucht-uniper-kraftwerke-in-main-spessart/">Kerstin Celina (2023)</a>: Kraftwerk Rothenfels</li>
+  <li><a href="https://www.lehrplanplus.bayern.de/fachlehrplan/fos/11/betriebswirtschaftslehre">LehrplanPLUS FOS, Betriebswirtschaftslehre 11</a>, <a href="https://www.lehrplanplus.bayern.de/fachlehrplan/fos/12/betriebswirtschaftslehre">12</a> und <a href="https://www.lehrplanplus.bayern.de/fachlehrplan/fos/13/betriebswirtschaftslehre">13</a></li>
+  <li><a href="https://www.ipcc.ch/report/ar5/wg3/">IPCC (2014): Fifth Assessment Report, WG III, Annex III</a></li>
+  <li><a href="https://www.bpb.de/themen/wirtschaft/energiepolitik/576816/die-zukunft-der-kernenergie/">bpb: Die Zukunft der Kernenergie</a></li>
+  <li><a href="https://oecd-nea.org/jcms/pl_121713/the-costs-of-generating-electricity-2025">OECD NEA / EPRI (2025): The Costs of Generating Electricity</a></li>
+  <li><a href="https://www.ans.org/news/2026-09-21/article-8415/neaepri-report-sheds-light-on-levelized-cost-of-electricity/">ANS (2026): Kostenspannen aus dem NEA/EPRI-Bericht</a></li>
+  <li><a href="https://www.euronews.com/2024/01/25/uks-flagship-nuclear-plant-costs-billions-more-and-sees-more-delays">Euronews (2024): Hinkley Point C bis zu 46 Mrd. Pfund</a></li>
+  <li><a href="https://www.building.co.uk/news/hinkley-point-c-delay-to-cost-edf-more-than-2bn/5140846.article">Building (2026): Hinkley Point C erst 2030 in Betrieb</a></li>
+  <li><a href="https://base.bund.de/shareddocs/kurzmeldungen/en/2022/timetable-repository-search.html?nn=331712">BASE (2022): Zeitplan der Endlagersuche</a></li>
+  <li><a href="https://www.aerzteblatt.de/nachrichten/153442/Atomendlagersuche-koennte-Jahrzehnte-laenger-dauern">Ärzteblatt: Gutachten des Öko-Instituts zur Endlagersuche</a></li>
+  <li><a href="https://www.berliner-zeitung.de/article/bundesamts-chef-standort-fur-atommullendlager-bis-2046-372103">Berliner Zeitung: Bau und Einlagerung nach der Standortwahl</a></li>
+  <li><a href="https://www.evangelisch.de/inhalte/235675/04-11-2024/bge-veroeffentlicht-aktuellen-arbeitsstand-zur-atommuell-endlagersuche">evangelisch.de (2024): Arbeitsstand der BGE</a></li>
+  <li><a href="https://www.ise.fraunhofer.de/de/forschungsprojekte/stromgestehungskosten-erneuerbare-energien.html">Fraunhofer ISE: Stromgestehungskosten</a></li>
+ </ol>
+ <div class="note"><b>Mit KI erstellt:</b> Diese Website mit Texten, Grafiken, Rechner und Quiz wurde mit künstlicher Intelligenz gebaut (Claude von Anthropic). Die Zahlen stammen aus den oben genannten Quellen.</div>
+ <p class="small" style="margin-top:12px">Stand: Dezember 2026. Alle Rechenwerte sind vereinfachte Annahmen zu Lernzwecken.</p>
+</section>
+</main>
+
+<script src="../shared.js"></script>
+<script>
+{
+const A=window.AW,fmt=A.fmt,$=id=>document.getElementById(id);
+
+/* Reiter */
+const pages=['rechner','entscheidung','quiz','infos'];
+function show(id){if(!pages.includes(id))id='rechner';for(const p of pages)$('p-'+p).hidden=p!==id;for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}window.scrollTo(0,0);}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* Rechner */
+const D0=A.DEF;
+const ctl=[
+ {id:'zins',g:'g',l:'Zinssatz',min:1,max:12,st:.5,u:'%',d:1,h:'Was Banken und Investoren für ihr Geld verlangen'},
+ {id:'preis',g:'g',l:'Erwarteter Strompreis',min:40,max:200,st:5,u:'€/MWh',d:0,h:'Was das Kraftwerk an der Börse erhält'},
+ {id:'aCapex',g:'a',l:'Investition',min:4000,max:17000,st:500,u:'€/kW',d:0,h:'Hinkley Point C: rund 16.000 €/kW'},
+ {id:'aBau',g:'a',l:'Bauzeit',min:5,max:18,st:1,u:'Jahre',d:0,h:'Flamanville 3 in Frankreich: 17 Jahre'},
+ {id:'aEnts',g:'a',l:'Rückbau und Endlager',min:0,max:30,st:1,u:'€/MWh',d:0,h:'Rücklage für Abriss und Atommüll'},
+ {id:'wCapex',g:'w',l:'Investition ohne Ökologie',min:2000,max:12000,st:250,u:'€/kW',d:0,h:'Baukosten für Technik und Bau je Kilowatt'},
+ {id:'wVls',g:'w',l:'Volllaststunden',min:3000,max:7000,st:100,u:'h/Jahr',d:0,h:'Hängt davon ab, wie viel Wasser der Fluss führt'},
+ {id:'wEco',g:'w',l:'Anteil Ökologie an der Investition',min:0,max:40,st:1,u:'%',d:0,h:'Rothenfels: rund 1,4 von 13 Mio. € für den Fischaufstieg, also etwa 11 %'}
+];
+for(const c of ctl)$('ctl-'+c.g).insertAdjacentHTML('beforeend',`<div class="sl"><label for="${c.id}">${c.l}<output id="${c.id}-o"></output></label><input type="range" id="${c.id}" min="${c.min}" max="${c.max}" step="${c.st}" value="${D0[c.id]}"><small>${c.h}</small></div>`);
+const val=id=>parseFloat($(id).value);
+let res=null;
+function calc(){
+ const v={};for(const c of ctl){v[c.id]=val(c.id);$(c.id+'-o').textContent=fmt(v[c.id],c.d)+' '+c.u;}
+ const {a,w}=A.both(v),p=v.preis;res={a,w};
+ $('ka').textContent=fmt(a.lc.total/10,1);$('kw').textContent=fmt(w.lc.total/10,1);
+ const sc=Math.max(200,Math.ceil(Math.max(a.lc.total,w.lc.total,p)*1.1/20)*20);
+ const row=(n,r,col)=>`<div class="srow"><span>${n}</span><div class="track"><div class="seg" style="width:${r.kap/sc*100}%;background:${col}"></div><div class="seg" style="width:${r.betr/sc*100}%;background:color-mix(in srgb,${col} 45%,var(--bg))"></div><div class="seg" style="width:${r.rest/sc*100}%;background:color-mix(in srgb,${col} 22%,var(--bg))"></div><div class="mk" style="left:${p/sc*100}%"></div></div><span class="v">${fmt(r.total)} €</span></div>`;
+ $('bars').innerHTML=row('Atomkraft',a.lc,'var(--atom)')+row('Wasserkraft',w.lc,'var(--water)')+`<p class="small" style="margin:0 0 4px">Kosten je MWh, Skala bis ${fmt(sc)} €</p>`;
+ const cls=x=>x>=0?'pos':'neg',yrs=x=>isFinite(x)&&x<200?fmt(x,1)+' J.':'nie';
+ const rows=[
+  ['Leistung',fmt(a.MW)+' MW',fmt(w.MW)+' MW'],
+  ['Strom pro Jahr',fmt(a.GWh)+' GWh',fmt(w.GWh)+' GWh'],
+  ['Gewinn/Jahr <span class="tag">12</span>',`<span class="${cls(a.gew)}">${fmt(a.gew/1e6,1)} Mio.</span>`,`<span class="${cls(w.gew)}">${fmt(w.gew/1e6,1)} Mio.</span>`],
+  ['Rentabilität <span class="tag">12</span>',fmt(a.rent*100,1)+' %',fmt(w.rent*100,1)+' %'],
+  ['Amortisation <span class="tag">12</span>',yrs(a.amort),yrs(w.amort)],
+  ['Kapitalwert <span class="tag">13</span>',`<span class="${cls(a.npv)}">${fmt(a.npv/1e6)} Mio.</span>`,`<span class="${cls(w.npv)}">${fmt(w.npv/1e6)} Mio.</span>`]
+ ];
+ $('kz').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('');
+ const t=(n,r)=>`<b>${n}</b> ${r.npv>=0?'lohnt sich: Kapitalwert positiv.':'lohnt sich nicht: Kapitalwert negativ.'}`;
+ const trap=a.gew>0&&a.npv<0?' Statisch macht das Atomkraftwerk Gewinn, dynamisch nicht: Die statische Rechnung übersieht die Zinsen während der Bauzeit.':'';
+ $('verdict').innerHTML=`<p>${t('Atomkraft',a)} ${t('Wasserkraft',w)}${trap}</p><p class="small">${Math.round(a.lc.kap/a.lc.total*100)} % der Atomstrom-Kosten sind Kapital und Zinsen. Probieren Sie 3 % Zins aus.</p>`;
+ nwa();
+}
+for(const c of ctl)$(c.id).addEventListener('input',calc);
+$('reset').addEventListener('click',()=>{for(const c of ctl)$(c.id).value=D0[c.id];calc();});
+
+/* Nutzwertanalyse */
+let wts={...A.presets['Ausgewogen']};
+$('presets').innerHTML=Object.keys(A.presets).map(n=>`<button type="button" data-p="${n}" aria-pressed="${n==='Ausgewogen'}">${n}</button>`).join('');
+function mark(n){for(const b of $('presets').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.p===n));}
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wts={...A.presets[b.dataset.p]};for(const c of A.crit)$('w-'+c.k).value=wts[c.k];mark(b.dataset.p);nwa();});
+$('crit').innerHTML=A.crit.map(c=>`<tr><td><div class="crow"><div><b>${c.n}</b> <span class="tag ${c.d}">${A.D[c.d][0]}</span></div><output id="wv-${c.k}"></output><input type="range" id="w-${c.k}" min="0" max="5" step="1" value="${wts[c.k]}" aria-label="Gewicht ${c.n}"></div></td><td class="n na" id="sa-${c.k}"></td><td class="n nw" id="sb-${c.k}"></td></tr>`).join('');
+for(const c of A.crit)$('w-'+c.k).addEventListener('input',e=>{wts[c.k]=+e.target.value;mark('');nwa();});
+function nwa(){
+ if(!res)return;
+ for(const c of A.crit){
+  const [a,b]=A.scores(c,res),isK=c.k==='kosten';
+  $('wv-'+c.k).textContent='×'+wts[c.k];
+  $('sa-'+c.k).innerHTML=`${fmt(a,isK?1:0)}<small>${isK?fmt(res.a.lc.total/10,1)+' ct/kWh':c.ra}</small>`;
+  $('sb-'+c.k).innerHTML=`${fmt(b,isK?1:0)}<small>${isK?fmt(res.w.lc.total/10,1)+' ct/kWh':c.rb}</small>`;
+ }
+ const s=A.nwa(res,wts);
+ if(!s){$('win').textContent='Bitte ein Kriterium gewichten';$('score').innerHTML='';$('dims').innerHTML='';$('winsub').textContent='';return;}
+ const d=Math.abs(s.A-s.B);
+ $('win').textContent=d<.15?'Unentschieden':(s.A>s.B?'Atomkraft liegt vorn':'Wasserkraft liegt vorn');
+ $('winsub').textContent=d<.15?'Beide kommen auf fast gleich viele Punkte.':`Vorsprung: ${fmt(d,1)} Punkte. Probieren Sie ein anderes Profil.`;
+ const r=(n,v,col)=>`<div class="srow"><span>${n}</span><div class="track"><div class="seg" style="width:${v*10}%;background:${col}"></div></div><span class="v" style="font:700 22px 'Barlow Semi Condensed'">${fmt(v,1)}</span></div>`;
+ $('score').innerHTML=r('Atomkraft',s.A,'var(--atom)')+r('Wasserkraft',s.B,'var(--water)');
+ $('dims').innerHTML='<div class="d small"><span>Zieldimension</span><span>Atom</span><span>Wasser</span></div>'+Object.entries(s.dims).map(([k,[w,x,y]])=>w?`<div class="d"><span>${A.D[k][0]}</span><div class="t"><i style="width:${x/w*10}%;background:var(--atom)"></i></div><div class="t"><i style="width:${y/w*10}%;background:var(--water)"></i></div></div>`:'').join('');
+}
+
+/* Quiz */
+const Q=A.Q;let qi=0,ans=[];
+function qrender(){
+ const box=$('quizbox');
+ const prog=`<div class="qprog">${Q.map((_,k)=>`<i class="${k<ans.length?(ans[k]?'ok':'no'):(k===qi?'cur':'')}"></i>`).join('')}</div>`;
+ if(qi>=Q.length){
+  const s=ans.filter(Boolean).length;
+  const msg=s>=9?'Hervorragend. Sie sind bereit für BWL an der FOS.':s>=6?'Gut gemacht. Ein paar Details lohnen sich nachzulesen.':'Schauen Sie sich die Präsentation noch einmal an und versuchen Sie es erneut.';
+  box.innerHTML=prog+`<div class="qres"><strong>${s} von ${Q.length}</strong><p class="lead" style="margin:12px auto">${msg}</p><button type="button" id="qagain" class="btn">Noch einmal spielen</button></div>`;
+  $('qagain').addEventListener('click',()=>{qi=0;ans=[];qrender();});return;
+ }
+ const [q,o]=Q[qi];
+ box.innerHTML=prog+`<p class="small">Frage ${qi+1} von ${Q.length}</p><div class="qq">${q}</div><div class="opts">${o.map((t,k)=>`<button type="button" data-k="${k}">${t}</button>`).join('')}</div><div id="qex"></div>`;
+ box.querySelector('.opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const k=+b.dataset.k,ok=k===Q[qi][2];ans.push(ok);
+  for(const x of box.querySelectorAll('.opts button')){x.disabled=true;if(+x.dataset.k===Q[qi][2])x.classList.add('ok');}
+  if(!ok)b.classList.add('no');
+  box.querySelector('.qprog').children[qi].className=ok?'ok':'no';
+  $('qex').innerHTML=`<div class="expl"><b>${ok?'Richtig.':'Leider falsch.'}</b> ${Q[qi][3]}</div><div class="qnav"><span class="small">${ans.filter(Boolean).length} richtig bisher</span><button type="button" id="qnext" class="btn">${qi===Q.length-1?'Ergebnis anzeigen':'Nächste Frage'} →</button></div>`;
+  $('qnext').addEventListener('click',()=>{qi++;qrender();window.scrollTo(0,0);});
+ });
+}
+calc();qrender();show(location.hash.slice(1)||'rechner');
+}
+</script>
+</body>
+</html>

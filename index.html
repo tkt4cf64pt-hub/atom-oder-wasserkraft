@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom oder Wasser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE school open day on a projector: calm, large, legible from the back of the room
+   IDEA an energy company's board presentation: one finding per slide, one figure per finding
+   PICTURE every slide carries one large figure: scene, curriculum map, goal triangle, overrun bars, waste timeline, river plan, cost ranges, interest curve, scoring bars, QR
+   COLOUR fixed projector palette: white slides, deep Isar green frame, water teal vs signal orange
+   TYPE Barlow Semi Condensed + Barlow, set on a fixed 1920x1080 stage that scales to any screen
+   LAYOUT title top left, figure fills the rest; footer bar with navigation and a small QR code */
+html,body{height:100%;margin:0}
+body{background:#0a2b2a;overflow:hidden;font:30px/1.4 Barlow,system-ui,sans-serif;color:#13201f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden;transform-origin:center}
+.slide{position:absolute;inset:0 0 92px 0;padding:60px 96px 36px;display:none;flex-direction:column;gap:22px}
+.slide.on{display:flex;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.slide.on{animation:none}.steam{animation:none!important}}
+.dark{background:#0e3d3b;color:#eef6f4}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:96px}
+h2{font-size:68px}
+h3{font-size:40px}
+p{margin:0}
+.k{font:600 28px Barlow;color:#0b7a80}
+.k.a{color:#c4421a}
+.dark .k{color:#9fe0d8}
+.lead{font-size:34px;color:#4b5c59;max-width:1500px}
+.dark .lead{color:#bcd5d0}
+.small{font-size:24px;color:#4b5c59}
+.fill{flex:1;min-height:0;display:grid;gap:48px}
+.two{grid-template-columns:1fr 1fr}
+.c64{grid-template-columns:1.25fr 1fr}
+.c46{grid-template-columns:1fr 1.25fr}
+.ctr{align-items:center}
+.box{border:2px solid #d6e0de;border-radius:18px;padding:28px 34px}
+.panel{background:#eff5f4;border-radius:14px;padding:24px 30px}
+.tag{display:inline-block;font:600 22px Barlow;padding:2px 14px;border-radius:99px;background:#0e3d3b;color:#fff;vertical-align:4px}
+ul.b{margin:0;padding-left:44px}
+ul.b li{margin:10px 0}
+.plus::marker{content:"+   ";color:#1d7a3e;font-weight:700}
+.minus::marker{content:"–   ";color:#b3261e;font-weight:700}
+/* Titel */
+.scene{display:block;width:100%;height:330px;border-radius:18px 18px 0 0}
+.steam{animation:rise 6s ease-in-out infinite alternate}
+@keyframes rise{to{transform:translateY(-10px)}}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#1c5652;margin-top:-22px}
+.figs div{background:#0b3331;padding:20px 26px}
+.figs strong{display:block;font:700 54px/1 "Barlow Semi Condensed";color:#fff}
+.figs span{font-size:24px;color:#bcd5d0}
+/* Lehrplan */
+.lp{grid-template-columns:repeat(3,1fr);gap:40px}
+.lp .yr{border-top:10px solid #0e3d3b;padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.lp h3 small{display:block;font:500 24px Barlow;color:#4b5c59;margin-top:4px}
+.lp div.i{padding:12px 18px;border-radius:12px;background:#eff5f4;font-size:26px;line-height:1.3}
+.lp div.i.hit{background:#dcefef;outline:3px solid #0b7a80}
+.lp div.i em{display:block;font-style:normal;font-size:22px;color:#0b7a80;font-weight:600;margin-top:4px}
+/* Seminar */
+.head{border-radius:18px;padding:28px 36px;color:#fff}
+.head.a{background:#c4421a}.head.w{background:#0b7a80}
+.head small{font-size:26px;opacity:.92}
+.head h2{font-size:54px;color:#fff;margin-top:6px}
+.col h3{font-size:34px;color:#4b5c59;margin-bottom:4px}
+.fazit{background:#eff5f4;border-radius:14px;padding:22px 30px;font-size:30px}
+/* Balken */
+.hb{display:grid;gap:30px}
+.hb .r{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}
+.hb .bw{display:flex;align-items:center;gap:22px}
+.hb .bar{height:96px;border-radius:8px;flex:none}
+.hb b{font:700 44px "Barlow Semi Condensed";white-space:nowrap}
+.hb b small{display:block;font:500 24px Barlow;color:#4b5c59}
+/* Zeitleiste */
+.tl{position:relative;flex:1;margin:0 70px}
+.tl .ax{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;background:#d6e0de;border-radius:6px}
+.tl .span{position:absolute;top:50%;height:12px;margin-top:-6px;background:#c4421a;opacity:.4}
+.tl .m{position:absolute;top:50%;width:0}
+.tl .m i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:#c4421a;border:6px solid #fff}
+.tl .m.gr i{background:#6c7c79}
+.tl .m div{position:absolute;left:0;transform:translateX(-50%);width:300px;text-align:center;font-size:28px;line-height:1.25}
+.tl .m div b{display:block;font:700 64px/1 "Barlow Semi Condensed";margin-bottom:6px}
+.tl .m.up div{bottom:46px}.tl .m.dn div{top:46px}
+/* Diagramme */
+.plan{width:100%;height:auto;display:block;border-radius:18px}
+.rows{display:grid;gap:18px;align-content:center}
+.rows .row{display:grid;grid-template-columns:330px 1fr 190px;gap:24px;align-items:center;font-size:32px}
+.rows .bar{height:44px;border-radius:6px;background:#6c7c79}
+.rows .tr{position:relative;height:50px;background:#eff5f4;border-radius:6px}
+.rows .tr i{position:absolute;top:0;bottom:0;border-radius:6px;background:#6c7c79}
+.rows .a .bar,.rows .a .tr i{background:#c4421a}.rows .w .bar,.rows .w .tr i{background:#0b7a80}
+.v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ticks{display:grid;grid-template-columns:330px 1fr 190px;gap:24px;font-size:24px;color:#4b5c59}
+.ticks div{position:relative;height:30px}.ticks span{position:absolute;transform:translateX(-50%)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:16px 18px;border-bottom:2px solid #d6e0de;text-align:left;vertical-align:top}
+th{font-size:26px;color:#4b5c59;font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num{font-weight:600}
+.pos{color:#1d7a3e}.neg{color:#b3261e}
+.tri{width:100%;height:100%;display:block}
+.chart{width:100%;height:100%;display:block}
+.score .r{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;padding:12px 0;border-bottom:2px solid #eef2f1}
+.score .bars{display:grid;gap:8px}
+.score .bb{display:grid;grid-template-columns:1fr 90px;gap:16px;align-items:center}
+.score .t{height:34px;background:#eff5f4;border-radius:6px}
+.score .t i{display:block;height:100%;border-radius:6px}
+.score .bb span{font:700 34px "Barlow Semi Condensed";text-align:right}
+.score .who{font:700 34px "Barlow Semi Condensed"}
+.score .who small{display:block;font:500 24px Barlow;color:#4b5c59}
+.learn{grid-template-columns:1fr 1fr;gap:40px 60px;align-content:center}
+.learn div{border-top:5px solid #9fe0d8;padding-top:16px;font-size:30px;color:#cfe3df}
+.learn strong{display:block;font:700 46px/1.1 "Barlow Semi Condensed";color:#fff;margin-bottom:10px}
+.qrbig{width:560px;height:560px;background:#fff;border-radius:24px;padding:10px;display:grid;place-items:center;color:#13201f;text-align:center;font-size:30px}
+.qrbig svg{width:100%;height:100%;display:block}
+.do{display:grid;gap:30px;font-size:34px}
+.do b{display:block;font:700 50px/1.1 "Barlow Semi Condensed";color:#fff}
+.url{font:600 40px Barlow;color:#9fe0d8;word-break:break-all}
+.src{columns:2;column-gap:60px;font-size:22px;line-height:1.35;margin:0;padding-left:34px}
+.src li{break-inside:avoid;margin-bottom:8px}
+/* Befragung */
+.org{border-top:10px solid #0e3d3b;padding-top:18px;display:grid;gap:10px;align-content:start}
+.org.u{border-color:#1d6b3a}.org.k{border-color:#c4421a}
+.org b{font:700 48px/1.05 "Barlow Semi Condensed"}
+.org span{font-size:28px;color:#4b5c59}
+.qs{margin:0;padding-left:40px;font-size:28px}.qs li{margin:6px 0}
+.agree{grid-template-columns:1fr 1fr;gap:30px 48px;align-content:center}
+.agree>div{border-left:8px solid #0e3d3b;padding:4px 0 4px 26px}
+.agree h3{font-size:38px;margin-bottom:6px}
+.agree p{font-size:28px;line-height:1.35}
+.agree small{display:block;font-size:22px;color:#4b5c59;margin-top:8px}
+.side h3{font-size:40px;margin-bottom:12px}
+.side.u h3{color:#1d6b3a}.side.k h3{color:#c4421a}
+.side ul{margin:0;padding-left:34px;font-size:28px;line-height:1.35}.side li{margin:8px 0}
+.q{font-size:29px;line-height:1.35;border-left:6px solid #d6e0de;padding-left:22px;margin:0}
+.q cite{display:block;font:600 23px Barlow;font-style:normal;color:#4b5c59;margin-top:6px}
+.s100{display:grid;gap:12px}
+.s100 .lab{font-size:30px;font-weight:600}
+.s100 .t{display:flex;height:84px;border-radius:10px;overflow:hidden}
+.s100 .leg{display:flex;justify-content:space-between;font-size:26px}
+.stat b{display:block;font:700 92px/1 "Barlow Semi Condensed";color:#c4421a}
+.stat span{font-size:28px;line-height:1.3;display:block;margin-top:6px}
+.urow{display:grid;grid-template-columns:230px 1fr 260px;gap:20px;align-items:center;font-size:28px;margin:12px 0}
+.urow .tr{position:relative;height:46px;background:#eff5f4;border-radius:6px}
+.urow .tr i{position:absolute;top:0;bottom:0;border-radius:6px}
+.prow{display:grid;grid-template-columns:200px 1fr 80px;gap:16px;align-items:center;font-size:26px;margin:8px 0}
+.prow .t{height:30px;background:#eff5f4;border-radius:5px}.prow .t i{display:block;height:100%;border-radius:5px;background:#c4421a}
+/* Fußleiste */
+#bar{position:absolute;left:0;right:0;bottom:0;height:92px;background:#0e3d3b;color:#e8f3f0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:30px;padding:0 30px 0 40px;font-size:24px}
+#bar button{font:500 24px Barlow;height:58px;padding:0 24px;border-radius:99px;border:2px solid #2f6b67;background:transparent;color:#fff;cursor:pointer}
+#bar button:hover,#bar button:focus-visible{border-color:#9fe0d8;outline:none}
+#bar button[aria-pressed=true]{background:#9fe0d8;color:#0e3d3b;border-color:#9fe0d8}
+.nav{display:flex;gap:14px}
+.mid{display:flex;flex-direction:column;gap:10px;align-items:center}
+.dots{display:flex;gap:8px}
+.dots button{width:22px!important;height:22px!important;padding:0!important;border-radius:50%!important;border:2px solid #5e9a95!important}
+.dots button[aria-current=true]{background:#9fe0d8!important;border-color:#9fe0d8!important}
+#prog{width:100%;height:5px;background:#1d5653;border-radius:3px;overflow:hidden;max-width:620px}
+#prog i{display:block;height:100%;width:0;background:#9fe0d8}
+.rt{display:flex;align-items:center;gap:20px}
+.mini{display:flex;align-items:center;gap:14px;line-height:1.2}
+.mini #qrs{width:76px;height:76px;background:#fff;border-radius:6px}
+.mini #qrs svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 Titel -->
+<section class="slide dark" data-t="Start">
+ <p class="k">Ein Projekt aus dem Fach Wirtschaft an der FOS/BOS</p>
+ <h1>Atom oder Wasser?<br><span style="color:#9fe0d8">Wohin würden Sie eine Milliarde investieren?</span></h1>
+ <p class="lead">Zwei aktuelle Seminararbeiten, eine Investitionsentscheidung. So denkt das neue Fach Betriebswirtschaftslehre.</p>
+ <svg class="scene" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Flusslandschaft vor den Alpen mit einem Laufwasserkraftwerk links und einem Kernkraftwerk rechts">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14514d"/><stop offset="1" stop-color="#6fae9f"/></linearGradient>
+   <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36c0b8"/><stop offset="1" stop-color="#0d6a6c"/></linearGradient>
+   <linearGradient id="tow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1f5f3"/><stop offset="1" stop-color="#b3c0bb"/></linearGradient>
+  </defs>
+  <rect width="1200" height="280" fill="url(#sky)"/>
+  <polygon points="0,170 120,100 210,140 330,52 450,130 560,70 690,145 800,88 930,140 1050,60 1200,130 1200,280 0,280" fill="#2e766e" opacity=".75"/>
+  <polygon points="330,52 352,72 341,70 330,80 318,69 309,71" fill="#e4f2ed"/><polygon points="560,70 578,86 568,85 560,92 551,84 543,86" fill="#e4f2ed"/><polygon points="1050,60 1072,80 1061,78 1050,87 1038,77 1029,79" fill="#e4f2ed"/>
+  <path d="M0 212 C200 180 380 202 600 194 C820 186 1000 172 1200 196 V280 H0Z" fill="#1d5a52"/>
+  <path d="M0 242 C250 226 450 252 700 238 C900 226 1050 246 1200 234 V280 H0Z" fill="url(#riv)"/>
+  <rect x="190" y="186" width="160" height="62" fill="#eef3f0"/><rect x="300" y="186" width="50" height="62" fill="#c6d3cd"/>
+  <polygon points="182,186 358,186 340,170 200,170" fill="#8c3f2c"/>
+  <g fill="#5d8f8a"><rect x="206" y="200" width="16" height="22"/><rect x="232" y="200" width="16" height="22"/><rect x="258" y="200" width="16" height="22"/></g>
+  <rect x="350" y="226" width="180" height="26" fill="#a9bbb5"/>
+  <g fill="#e2eae6"><rect x="350" y="212" width="11" height="40"/><rect x="392" y="212" width="11" height="40"/><rect x="434" y="212" width="11" height="40"/><rect x="476" y="212" width="11" height="40"/><rect x="519" y="212" width="11" height="40"/></g>
+  <g stroke="#e9fbf8" stroke-width="3" opacity=".8"><path d="M368 252 v14"/><path d="M380 252 v20"/><path d="M412 252 v16"/><path d="M424 252 v22"/><path d="M455 252 v15"/><path d="M466 252 v21"/><path d="M497 252 v17"/><path d="M508 252 v12"/></g>
+  <g class="steam" fill="#f3f7f5" opacity=".9"><circle cx="925" cy="108" r="26"/><circle cx="896" cy="88" r="20"/><circle cx="952" cy="82" r="24"/><circle cx="922" cy="60" r="18"/><circle cx="968" cy="52" r="14"/></g>
+  <path d="M874 242 C890 200 888 166 866 130 L986 130 C964 166 962 200 978 242 Z" fill="url(#tow)"/>
+  <ellipse cx="926" cy="130" rx="60" ry="7" fill="#9fb0aa"/>
+  <path d="M1004 195 A48 44 0 0 1 1100 195Z" fill="#e8eeeb"/><path d="M1052 151 A48 44 0 0 1 1100 195 H1052Z" fill="#c3cfca"/>
+  <rect x="1004" y="195" width="96" height="50" fill="#e8eeeb"/><rect x="1060" y="195" width="40" height="50" fill="#c3cfca"/><rect x="1112" y="212" width="60" height="33" fill="#d7e0dc"/>
+ </svg>
+ <div class="figs">
+  <div><strong>rund 8 %</strong><span>des Ökostroms in Deutschland aus Wasserkraft (UBA)</span></div>
+  <div><strong>10.000 Aale</strong><span>pro Jahr an Turbinen am Main vorbeigebracht (Uniper)</span></div>
+  <div><strong>frühestens 2046</strong><span>Standort für ein Atommüll-Endlager</span></div>
+  <div><strong>+102,5 %</strong><span>Kostenüberschreitung bei Atom-Großprojekten</span></div>
+ </div>
+</section>
+
+<!-- 2 Lehrplan -->
+<section class="slide" data-t="Fach BWL">
+ <p class="k">Das neue Fach Betriebswirtschaftslehre</p>
+ <h2>Was im neuen Lehrplan steht und was davon hier zu sehen ist</h2>
+ <div class="fill lp">
+  <div class="yr"><h3>11. Klasse <small>ab Schuljahr 2026/27</small></h3>
+   <div class="i hit">Unternehmensziele: ökonomisch, sozial, ökologisch, Zielkonflikte, ESG<em>hier: Zieldreieck</em></div>
+   <div class="i hit">Material beschaffen, Bilanz und GuV analysieren<em>hier: Uran-Beschaffung</em></div>
+   <div class="i hit">Vollkostenrechnung, Maschinenkosten mit kalkulatorischen Zinsen<em>hier: Kostenrechnung</em></div>
+  </div>
+  <div class="yr"><h3>12. Klasse <small>ab Schuljahr 2027/28</small></h3>
+   <div class="i hit">Jahresabschluss, Anspruchsgruppen, ESG-Kriterien<em>hier: Befragung, Rückstellungen</em></div>
+   <div class="i hit">Investition: Kostenvergleich, Gewinnvergleich, Rentabilität, Amortisation<em>hier: Investitionsrechnung</em></div>
+   <div class="i hit">Nutzwertanalyse mit qualitativen und Nachhaltigkeitskriterien<em>hier: Entscheidung</em></div>
+  </div>
+  <div class="yr"><h3>13. Klasse <small>ab Schuljahr 2028/29</small></h3>
+   <div class="i hit">Dynamische Investitionsrechnung: Kapitalwert mit Risiken<em>hier: Kapitalwert, Zinseffekt</em></div>
+   <div class="i hit">Gesellschaftliche Kosten in der Produktion<em>hier: Atommüll, Fischschutz</em></div>
+   <div class="i hit">Controlling und nachhaltige Unternehmensführung<em>hier: Fazit</em></div>
+  </div>
+ </div>
+ <p class="small">Ausbildungsrichtung Wirtschaft und Verwaltung, LehrplanPLUS Bayern. Das Fach löst Schritt für Schritt „Betriebswirtschaftslehre mit Rechnungswesen“ ab.</p>
+</section>
+
+<!-- 3 Zieldreieck -->
+<section class="slide" data-t="Zieldreieck">
+ <p class="k">Fach BWL · 11. Klasse</p>
+ <h2>Drei Unternehmensziele, die sich widersprechen</h2>
+ <div class="fill c46 ctr">
+  <div style="display:grid;gap:26px">
+   <p class="lead">Im Unterricht lernt man, ökonomische, soziale und ökologische Ziele zu unterscheiden und sich bei Zielkonflikten begründet zu entscheiden.</p>
+   <div class="panel"><b>Bei Kraftwerken heißt das:</b> Jede Entscheidung bringt ein Ziel voran und kostet ein anderes. Eine Lösung ohne Nachteil gibt es nicht.</div>
+  </div>
+  <svg class="tri" viewBox="0 0 700 560" role="img" aria-label="Zieldreieck mit drei Zielkonflikten">
+   <polygon points="350,90 100,470 600,470" fill="none" stroke="#d6e0de" stroke-width="10"/>
+   <circle cx="350" cy="90" r="78" fill="#6b5a1e"/><text x="350" y="98" text-anchor="middle" fill="#fff" font-size="24" font-weight="600">Ökonomisch</text>
+   <circle cx="100" cy="470" r="78" fill="#1d6b3a"/><text x="100" y="478" text-anchor="middle" fill="#fff" font-size="24" font-weight="600">Ökologisch</text>
+   <circle cx="600" cy="470" r="78" fill="#3b4f8f"/><text x="600" y="478" text-anchor="middle" fill="#fff" font-size="24" font-weight="600">Sozial</text>
+   <g font-size="25" fill="#13201f" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:8px">
+    <text x="175" y="250">Fischaufstieg kostet</text><text x="175" y="282">schnell Millionen</text>
+    <text x="525" y="250">Sicherheit macht</text><text x="525" y="282">Atomstrom teurer</text>
+    <text x="350" y="400">Wenig CO₂, aber Atommüll</text><text x="350" y="432">für viele Generationen</text>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<!-- 4 ESG -->
+<section class="slide" data-t="ESG">
+ <p class="k">Fach BWL · ESG-Kriterien in allen Jahrgangsstufen</p>
+ <h2>Woran Investoren Nachhaltigkeit messen</h2>
+ <div class="fill" style="align-content:center">
+  <table>
+   <thead><tr><th style="width:22%"></th><th style="color:#c4421a">Atomkraft</th><th style="color:#0b7a80">Wasserkraft</th></tr></thead>
+   <tbody>
+    <tr><td><b>E</b> Environmental<br><span class="small">Umwelt</span></td><td>sehr wenig CO₂, aber Atommüll und Uranabbau</td><td>klimafreundlich, aber Turbinen gefährden Fische</td></tr>
+    <tr><td><b>S</b> Social<br><span class="small">Gesellschaft</span></td><td>sichere Versorgung, aber Unfallrisiko</td><td>steuerbar, gleicht mit Speichern Sonne und Wind aus</td></tr>
+    <tr><td><b>G</b> Governance<br><span class="small">Unternehmensführung</span></td><td>strenge Aufsicht, Endlager in staatlicher Verantwortung</td><td>Fischschutz kostet viel Geld, große Anlagen erhalten kaum Förderung</td></tr>
+   </tbody>
+  </table>
+  <div class="panel">Kosten allein entscheiden nicht. In der 12. Klasse wählt man eine Investition deshalb mit der Nutzwertanalyse aus und bezieht qualitative und ESG-Kriterien ein.</div>
+ </div>
+</section>
+
+<!-- 5 Atom Überblick -->
+<section class="slide" data-t="Atomkraft">
+ <div class="head a"><small>Aktuelle Seminararbeit im Fach Wirtschaft</small><h2>Wie zukunftsfähig ist Atomkraft in Bezug auf ökonomische und ökologische Dimensionen?</h2></div>
+ <div class="fill two">
+  <div class="col"><h3>Ökonomisch</h3><ul class="b">
+   <li class="plus">Bestehende Anlagen liefern günstig Strom: 39 bis 64 $ je MWh</li>
+   <li class="plus">Viel Strom pro Block, planbar rund um die Uhr</li>
+   <li class="minus">Bei Hitze und Niedrigwasser wird die Leistung oft gedrosselt</li>
+   <li class="minus">Neubau teuer: 95 bis 168 $ je MWh</li>
+   <li class="minus">Großprojekte im Schnitt +102,5 % teurer als geplant</li>
+  </ul></div>
+  <div class="col"><h3>Ökologisch</h3><ul class="b">
+   <li class="plus">Nur rund 12 g CO₂ je kWh</li>
+   <li class="minus">Rund 27.000 m³ hochradioaktiver Abfall: unter 5 % des Volumens, aber rund 99 % der Radioaktivität</li>
+   <li class="minus">Uranabbau, Kühlwasser, seltenes, aber schweres Unfallrisiko</li>
+  </ul></div>
+ </div>
+ <div class="fazit"><b>Zwischenfazit:</b> klimafreundlich und zuverlässig, aber teuer, langsam zu bauen und mit ungelösten Folgekosten. Die letzten deutschen Kraftwerke, darunter Isar 2 in Bayern, gingen am 15. April 2023 vom Netz.</div>
+</section>
+
+<!-- Befragung -->
+<section class="slide" data-t="Befragung">
+ <p class="k a">Atomkraft · Eigene Expertenbefragung</p>
+ <h2>Zwei Fachleute, sechs gleiche Fragen</h2>
+ <div class="fill" style="grid-template-columns:1fr 1fr 1.15fr;gap:48px;align-items:start">
+  <div class="org u"><b>Umweltbundesamt</b><span>Bundesbehörde für Umwelt- und Klimaschutz</span><span class="small">Schriftliche Antworten mit Quellenangaben, Stand 1. Dezember 2026</span></div>
+  <div class="org k"><b>Kerntechnik Deutschland e.&nbsp;V. (KernD)</b><span>Verband der kerntechnischen Branche in Deutschland</span><span class="small">Schriftliche Antworten auf denselben Fragebogen</span></div>
+  <div class="panel"><h3 style="font-size:34px;margin-bottom:10px">Die sechs Fragen</h3>
+   <ol class="qs"><li>Anforderungen an ein Endlager</li><li>Verfügbarkeit von Uran</li><li>Extremwetter und Kühlung</li><li>Größte Kostenfaktoren</li><li>Maximale Strommenge</li><li>Laufzeitverlängerung</li></ol></div>
+ </div>
+ <div class="fazit"><b>Der BWL-Blick:</b> Behörde und Branchenverband sind unterschiedliche Anspruchsgruppen mit eigenen Interessen. Wer gut entscheiden will, hört beide Seiten. Das ist Stakeholder-Analyse.</div>
+</section>
+
+<!-- Einig -->
+<section class="slide" data-t="Einig">
+ <p class="k a">Expertenbefragung · Gemeinsamkeiten</p>
+ <h2>Hier sind sich Behörde und Branche einig</h2>
+ <div class="fill agree">
+  <div><h3>Kosten</h3><p>Bei neuen Kraftwerken dominieren Bau und Finanzierung. Ein großer Teil der Kosten fällt an, bevor Strom fließt. Jede Verzögerung verteuert das Projekt.</p><small>Frage 4</small></div>
+  <div><h3>Kühlung bei Hitze</h3><p>Bei Hitze und Niedrigwasser wird die Leistung oft gedrosselt. Meist, um Flüsse vor zu starker Erwärmung zu schützen, nicht weil die Reaktorsicherheit gefährdet ist.</p><small>Frage 3</small></div>
+  <div><h3>Uran</h3><p>Uran ist endlich, eine baldige Knappheit erwarten aber beide nicht. Laut OECD/NEA und IAEA reichen die bekannten Ressourcen bis 2050.</p><small>Frage 2</small></div>
+  <div><h3>Endlager</h3><p>Hochradioaktiver Abfall gehört tief in stabiles Gestein: Steinsalz, Ton oder Kristallin. Nach dem Verschluss soll es ohne Wartung sicher sein.</p><small>Frage 1</small></div>
+ </div>
+</section>
+
+<!-- Uneinig -->
+<section class="slide" data-t="Unterschiede">
+ <p class="k a">Expertenbefragung · Unterschiede</p>
+ <h2>Im Grundsatz ähnlich, uneinig bei Deutschland</h2>
+ <div class="fill two">
+  <div class="side u"><h3>Umweltbundesamt</h3><ul>
+   <li>Eine Laufzeitverlängerung kann Emissionen senken, wenn sie Kohle und Gas verdrängt.</li>
+   <li>Die deutschen Anlagen sind aber im Rückbau. Eine Wiederinbetriebnahme müsste eigens geprüft werden.</li>
+   <li>Entscheidend für Deutschland: Erneuerbare, Effizienz, Netze, Speicher und flexible Kraftwerke.</li></ul>
+   <p class="q" style="margin-top:22px">„Staatliche Garantien beseitigen Risiken jedoch nicht, sondern verlagern sie teilweise.“<cite>Umweltbundesamt, Frage 4</cite></p>
+  </div>
+  <div class="side k"><h3>KernD</h3><ul>
+   <li>Laufzeitverlängerungen sind sinnvoll, wenn der sichere Betrieb nachgewiesen ist. Vorbild Schweiz: keine feste Höchstlaufzeit.</li>
+   <li>Isar 2 wurde nach rund 35 Jahren abgeschaltet. Seit 2023 importiert Deutschland per Saldo Strom.</li></ul>
+   <div class="box" style="margin-top:22px;padding:20px 26px"><b style="font-size:28px">CO₂ je kWh Stromverbrauch 2025</b>
+    <div class="prow" style="grid-template-columns:200px 1fr 110px"><span>Frankreich</span><div class="t"><i style="width:9.5%;background:#0b7a80"></i></div><b>32 g</b></div>
+    <div class="prow" style="grid-template-columns:200px 1fr 110px"><span>Deutschland</span><div class="t"><i style="width:100%;background:#6c7c79"></i></div><b>335 g</b></div>
+    <span class="small">Angabe von KernD, Frage 6</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 Hinkley -->
+<section class="slide" data-t="Kosten">
+ <p class="k a">Atomkraft · Beispiel Hinkley Point C, Großbritannien</p>
+ <h2>Doppelt so teuer, fünf Jahre später</h2>
+ <div class="fill" style="align-content:center;gap:40px">
+  <div class="hb">
+   <div class="r"><span>Plan 2016</span><div class="bw"><div class="bar" style="width:430px;background:#6c7c79"></div><b>18 Mrd. £<small>Start 2025 geplant</small></b></div></div>
+   <div class="r"><span>Stand heute</span><div class="bw"><div class="bar" style="width:1100px;background:#c4421a"></div><b>bis 46 Mrd. £<small>Start 2030</small></b></div></div>
+  </div>
+  <p class="small">Zwei Reaktoren mit zusammen 3,26 GW. Der Plan ist in Preisen von 2015 angegeben, der heutige Wert in aktuellen Preisen. Auch ohne Inflation hat sich das Budget fast verdoppelt.</p>
+ </div>
+</section>
+
+<!-- Atommüll -->
+<section class="slide" data-t="Atommüll">
+ <p class="k a">Atomkraft · Radioaktive Abfälle in Deutschland</p>
+ <h2>Wenig Volumen, fast die ganze Strahlung</h2>
+ <div class="fill c64">
+  <div style="display:grid;gap:44px;align-content:center">
+   <div class="s100"><span class="lab">Anteil am Volumen</span>
+    <div class="t"><div style="width:4.2%;background:#c4421a"></div><div style="width:95.8%;background:#c9d3d0"></div></div>
+    <div class="leg"><span style="color:#c4421a"><b>hochradioaktiv:</b> unter 5 %</span><span>schwach und mittel: über 95 %</span></div></div>
+   <div class="s100"><span class="lab">Anteil an der Radioaktivität</span>
+    <div class="t"><div style="width:99%;background:#c4421a"></div><div style="width:1%;background:#c9d3d0"></div></div>
+    <div class="leg"><span style="color:#c4421a"><b>hochradioaktiv:</b> rund 99 %</span><span>schwach und mittel: rund 1 %</span></div></div>
+  </div>
+  <div style="display:grid;gap:24px;align-content:center;font-size:29px">
+   <div class="panel" style="background:#fbe9e3;outline:3px solid #c4421a"><b>Warum der kleine Teil entscheidend ist:</b> Hochradioaktiver Abfall entwickelt Wärme und bleibt sehr lange gefährlich. Nur er braucht das tiefe geologische Endlager, das noch gesucht wird. Rund 17.000 t Schwermetall ergeben etwa 27.000&nbsp;m³.</div>
+   <p>Der große Rest, schwach- und mittelradioaktiv, kommt in das genehmigte Endlager Konrad in Salzgitter.</p>
+   <p class="q">„Für hochradioaktive Abfälle ist die bestmögliche Sicherheit für eine Million Jahre maßgeblich.“<cite>Umweltbundesamt, Frage 1</cite></p>
+   <p class="q">Abgebrannte Brennelemente sollten nicht nur als Abfall, sondern auch als mögliche Ressource gesehen werden.<cite>KernD, Frage 1 (sinngemäß)</cite></p>
+  </div>
+ </div>
+ <p class="small">Quellen: BASE, BGE, eigene Befragung.</p>
+</section>
+
+<!-- 7 Endlager -->
+<section class="slide" data-t="Endlager">
+ <p class="k a">Atomkraft · Folgekosten</p>
+ <h2>Die Endlager-Frage reicht über Generationen</h2>
+ <div class="tl" id="tl"></div>
+ <p class="small">Nach der Standortwahl rechnet man mit etwa 20 Jahren für Planung und Bau und 30 bis 40 Jahren für die Einlagerung. Diese Kosten trägt am Ende die Gesellschaft: externe Kosten, die in keiner Bilanz eines Kraftwerks stehen.</p>
+</section>
+
+<!-- Uran -->
+<section class="slide" data-t="Uran">
+ <p class="k a">Atomkraft · Rohstoff Uran · Fach BWL: Beschaffung</p>
+ <h2>Uran reicht bis 2050, doch die Lieferanten sind wenige</h2>
+ <div class="fill c64">
+  <div style="align-content:center;display:grid">
+   <p class="small" style="margin-bottom:6px">Weltweiter Uranbedarf in Tonnen pro Jahr. Spanne: niedriges bis hohes Szenario.</p>
+   <div id="uran"></div>
+   <p class="small" style="margin-top:6px">Die Produktion deckte 2024 rund 96 % des Bedarfs, den Rest lieferten Lagerbestände. Ressourcen: gut 8,1 Mio. Tonnen.</p>
+  </div>
+  <div style="display:grid;gap:20px;align-content:start">
+   <div><b style="font-size:30px">Wer fördert das Uran? (2023/24)</b><div id="prod" style="margin-top:8px"></div></div>
+   <div class="panel" style="font-size:27px"><b>Beschaffungsrisiko:</b> Fast 90 % kommen aus fünf Ländern, über ein Drittel aus Kasachstan. Der Preis stieg von 25 $ je Pfund (2020) auf 106 $ (Jan. 2024) und lag im Januar 2026 bei rund 94 $.</div>
+  </div>
+ </div>
+ <p class="small">Quelle: OECD/NEA und IAEA, „Uranium 2026“ (Red Book). Bei gleichbleibender Kapazität nach 2050 wären die bekannten Ressourcen in den 2080er bis 2120er Jahren aufgebraucht.</p>
+</section>
+
+<!-- Mine -->
+<section class="slide" data-t="Uranabbau">
+ <p class="k a">Atomkraft · Folgekosten im Bergbau · Fach BWL: Rückstellungen</p>
+ <h2>Die Folgekosten beginnen schon in der Mine</h2>
+ <div class="fill c46 ctr">
+  <div style="display:grid;gap:48px">
+   <div class="stat"><b>77.000 Jahre</b><span>Halbwertszeit von Thorium-230 in den Abbaurückständen. Diese behalten rund 70 % der Radioaktivität des Erzes.</span></div>
+   <div class="stat"><b>640 Mio. A$</b><span>geschätzte Kosten für die Schließung der Ranger-Mine in Australien (Barwert 2013)</span></div>
+  </div>
+  <div style="display:grid;gap:26px;font-size:29px">
+   <p><b>Abbau:</b> Über die Hälfte des Urans wird heute per In-situ-Laugung gewonnen. Eine Lösung wird ins Gestein gepumpt und löst das Uran heraus. Größtes Risiko: verunreinigtes Grundwasser.</p>
+   <div class="panel"><b>Der BWL-Blick:</b> Bergbaufirmen müssen für die spätere Sanierung Rückstellungen bilden oder Sicherheiten hinterlegen. Künftige Kosten stehen so schon heute in der Bilanz.</div>
+   <p class="small">Quelle: World Nuclear Association, ein Branchenverband. Die australischen Zahlen sind älter und zeigen nur die Größenordnung.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8 Wasser Überblick -->
+<section class="slide" data-t="Wasserkraft">
+ <div class="head w"><small>Aktuelle Seminararbeit im Fach Wirtschaft · Energie im Spannungsfeld von Wirtschaft und Nachhaltigkeit</small><h2>Ökonomische und ökologische Beurteilung von Wasserkraftanlagen</h2></div>
+ <p style="font-size:34px"><b>Kernfrage:</b> Wie passen Wirtschaftlichkeit und Naturschutz bei Wasserkraft zusammen?</p>
+ <div class="fill" style="grid-template-columns:1fr 1fr 1fr;gap:48px">
+  <div class="col"><h3>Rolle</h3><ul class="b"><li class="plus">erneuerbar, klimafreundlich und steuerbar</li><li class="plus">gleicht mit Speichern Schwankungen von Sonne und Wind aus</li><li class="minus">Anteil klein: rund 8 % des Ökostroms in Deutschland</li></ul></div>
+  <div class="col"><h3>Ökologie</h3><ul class="b"><li class="minus">Turbinen verletzen und töten Fische</li><li class="plus">Schutz: Fischwanderhilfen und „Catch &amp; Carry“</li></ul></div>
+  <div class="col"><h3>Wirtschaft</h3><ul class="b"><li class="minus">große Anlagen erhalten kaum Förderung, Erlöse vor allem über den Börsenstrompreis</li><li class="minus">Fischschutz kostet viel Geld</li></ul></div>
+ </div>
+ <div class="fazit"><b>Das Spannungsfeld:</b> Fischschutz macht Wasserkraft umweltverträglicher, kostet aber viel Geld. Wirtschaftlichkeit und Naturschutz ziehen in verschiedene Richtungen.</div>
+ <p class="small">Quellen: Uniper-Broschüre „Kraftwerksgruppe Main“; Umweltbundesamt; Radinger et al. (2022).</p>
+</section>
+
+<!-- Fischschutz -->
+<section class="slide" data-t="Fischschutz">
+ <p class="k">Wasserkraft · Ökologie</p>
+ <h2>Turbinen gefährden Fische, Schutz kostet Aufwand</h2>
+ <div class="fill c46 ctr">
+  <div class="stat"><b style="color:#0b7a80;font-size:150px">10.000</b><span style="font-size:34px">Aale werden am Main jedes Jahr gefangen und an den Turbinen vorbei Richtung Rhein gebracht. Die Maßnahme heißt „Catch &amp; Carry“.</span></div>
+  <div style="display:grid;gap:26px;font-size:30px">
+   <p><b>Das Problem:</b> Turbinen verletzen und töten Fische. Eine große Studie zur Fischsterblichkeit an Turbinen stammt von Radinger et al. (2022).</p>
+   <p><b>Der Schutz:</b> Uniper setzt am Main Fischwanderhilfen und „Catch &amp; Carry“ ein.</p>
+   <div class="panel"><b>Der BWL-Blick:</b> Fischschutz erhöht die Kosten, aber nicht die Erlöse. Das ist die ökologische Seite des Spannungsfelds.</div>
+  </div>
+ </div>
+ <p class="small">Quellen: Uniper-Broschüre „Kraftwerksgruppe Main“; Radinger et al. (2022).</p>
+</section>
+
+<!-- Kostendruck -->
+<section class="slide" data-t="Kostendruck">
+ <p class="k">Wasserkraft · Wirtschaft · Fach BWL: Investition</p>
+ <h2>Hohe Kosten für Fischschutz, kaum Förderung</h2>
+ <div class="fill c64">
+  <div style="display:grid;gap:36px;align-content:center">
+   <div class="s100"><span class="lab">Kraftwerk Rothenfels am Main: rund 13 Mio. € Modernisierung</span>
+    <div class="t"><div style="width:11%;background:#1d6b3a"></div><div style="width:89%;background:#c9d3d0"></div></div>
+    <div class="leg"><span style="color:#1d6b3a"><b>Fischaufstieg:</b> rund 1,4 Mio. €</span><span>Turbine und Bau</span></div></div>
+   <div class="s100"><span class="lab">Wasserkraftstrom, den Uniper verkauft</span>
+    <div class="t"><div style="width:86%;background:#0b7a80"></div><div style="width:14%;background:#c9d3d0"></div></div>
+    <div class="leg"><span style="color:#0b7a80"><b>nicht EEG-förderfähig:</b> 86 %</span><span>förderfähig</span></div></div>
+  </div>
+  <div style="display:grid;gap:24px;align-content:center;font-size:29px">
+   <p><b>Kosten:</b> Fischschutz kostet viel Geld. Allein „Catch &amp; Carry“ kostet Uniper rund 80.000 € im Jahr.</p>
+   <p><b>Erlöse:</b> Weil der Großteil nicht förderfähig ist, verdienen die Anlagen vor allem über den Börsenstrompreis.</p>
+   <div class="panel"><b>Der BWL-Blick:</b> Mehr Investition bei gleichen Erlösen senkt Rentabilität und Kapitalwert. Am Handy lässt sich der Ökologie-Anteil im Rechner einstellen.</div>
+  </div>
+ </div>
+ <p class="small">Quellen: Uniper-Broschüre „Kraftwerksgruppe Main“; Uniper: Biodiversität; Presseberichte zu Rothenfels (Stadt+Werk 2016, Kerstin Celina 2023).</p>
+</section>
+
+<!-- Repowering -->
+<section class="slide" data-t="Repowering">
+ <p class="k">Wasserkraft · Ausblick</p>
+ <h2>Kaum neue Standorte: alte Anlagen besser machen</h2>
+ <div class="fill two ctr">
+  <div class="stat"><b style="color:#0b7a80;font-size:150px">rund 8 %</b><span style="font-size:34px">des Stroms aus erneuerbaren Energien in Deutschland stammt aus Wasserkraft. Ihr Anteil wird eher sinken.</span></div>
+  <div style="display:grid;gap:18px">
+   <div class="panel" style="font-size:32px"><b>Ausbau:</b> Die Potenziale der Wasserkraft in Deutschland sind weitgehend erschlossen.</div>
+   <div style="font-size:50px;text-align:center;color:#0b7a80;line-height:1">↓</div>
+   <div class="panel" style="font-size:32px;background:#dcefef;outline:3px solid #0b7a80"><b>Ökologisches Repowering:</b> alte Anlagen modernisieren und dabei fischfreundlicher machen.</div>
+  </div>
+ </div>
+ <p class="small">Quelle: Umweltbundesamt, „Nutzung der Wasserkraft“.</p>
+</section>
+
+<!-- 11 CO2 -->
+<section class="slide" data-t="CO₂">
+ <p class="k">Vergleich · Klima</p>
+ <h2>Atomstrom verursacht kaum CO₂</h2>
+ <div class="fill rows" id="co2"></div>
+ <p class="small">Gramm CO₂-Äquivalent je kWh über den ganzen Lebenszyklus, also mit Bau, Brennstoff und Rückbau. Medianwerte nach IPCC. Wasserkraft gilt laut Uniper ebenfalls als klimafreundlich.</p>
+</section>
+
+<!-- 12 Kosten -->
+<section class="slide" data-t="Stromkosten">
+ <p class="k">Vergleich · Kosten</p>
+ <h2>Neue Atomkraftwerke sind teuer, bestehende günstig</h2>
+ <div class="fill" style="align-content:center;gap:14px"><div class="rows" id="rng"></div>
+  <div class="ticks"><span></span><div><span style="left:0">0</span><span style="left:25%">50</span><span style="left:50%">100</span><span style="left:75%">150</span><span style="left:100%">200 $</span></div><span></span></div></div>
+ <p class="small">Stromgestehungskosten in US-Dollar je MWh nach OECD/NEA (2025), Spanne von günstigen bis teuren Projekten. Bei Wind und Photovoltaik fehlen die Kosten für Speicher und Netze.</p>
+</section>
+
+<!-- 13 Investitionsrechnung -->
+<section class="slide" data-t="Investition">
+ <p class="k">Fach BWL · 12. und 13. Klasse</p>
+ <h2>Statisch rechnet sich Atomkraft, dynamisch nicht</h2>
+ <div class="fill c64">
+  <table>
+   <thead><tr><th>Kennzahl bei 1 Mrd. € Investition</th><th class="num" style="color:#c4421a">Atomkraft</th><th class="num" style="color:#0b7a80">Wasserkraft</th></tr></thead>
+   <tbody id="kz"></tbody>
+  </table>
+  <div style="display:grid;gap:24px;align-content:start">
+   <div class="panel"><b>Warum der Unterschied?</b> Die statische Rechnung der 12. Klasse übersieht, dass ein Atomkraftwerk zehn Jahre gebaut wird, ohne Strom zu verkaufen. Die Kapitalwertmethode der 13. Klasse zinst alle Zahlungen ab und zeigt das volle Risiko.</div>
+   <p class="small" id="ann"></p>
+  </div>
+ </div>
+</section>
+
+<!-- 14 Zins -->
+<section class="slide" data-t="Zins">
+ <p class="k">Fach BWL · Kapitalkosten</p>
+ <h2>Bei Atomkraft entscheidet der Zins</h2>
+ <div class="fill c64">
+  <svg class="chart" id="zchart" viewBox="0 0 1000 620" role="img" aria-label="Stromgestehungskosten in Abhängigkeit vom Zinssatz"></svg>
+  <div style="display:grid;gap:26px;align-content:center;font-size:32px" id="ztext"></div>
+ </div>
+</section>
+
+<!-- 15 Nutzwertanalyse -->
+<section class="slide" data-t="Entscheidung">
+ <p class="k">Fach BWL · Nutzwertanalyse, 12. Klasse</p>
+ <h2>Wer gewinnt? Das hängt von der Gewichtung ab</h2>
+ <div class="fill c64">
+  <div class="score" id="nwa"></div>
+  <div style="display:grid;gap:24px;align-content:start">
+   <div class="panel">Neun Kriterien, je mit 1 bis 10 Punkten bewertet (Beispielbewertung): Kosten, Projektrisiko, Umsetzbarkeit, CO₂, Abfall, Natur, Versorgungssicherheit, Strommenge und Unfallrisiko.</div>
+   <p style="font-size:32px">Wer Klima und Versorgung betont, landet bei Atomkraft. Wer Kosten, Abfall und Natur betont, bei Wasserkraft.</p>
+   <p class="small">Selbst gewichten: QR-Code unten rechts scannen.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 16 Fazit -->
+<section class="slide dark" data-t="Fazit">
+ <p class="k">Fazit</p>
+ <h2>Was wir aus dem Vergleich gelernt haben</h2>
+ <div class="fill learn">
+  <div><strong>Der Zins entscheidet.</strong><span id="l1">Bei Atomkraft entsteht der Großteil der Kosten, bevor Strom fließt.</span></div>
+  <div><strong>Statisch täuscht.</strong>Erst die dynamische Rechnung zeigt das Risiko langer Bauzeiten.</div>
+  <div><strong>CO₂ ist nicht der Unterschied.</strong>Entscheidend sind Abfall, Natur, Risiko und wie viel Strom man zusätzlich gewinnt.</div>
+  <div><strong>Nachhaltigkeit braucht Gewichtung.</strong>Mit Zahlen und Werten begründet entscheiden: genau das ist BWL.</div>
+ </div>
+</section>
+
+<!-- 17 Mitmachen -->
+<section class="slide dark" data-t="Mitmachen">
+ <div class="fill" style="grid-template-columns:auto 1fr;gap:80px;align-items:center">
+  <div class="qrbig" id="qrb">QR-Code erscheint, sobald die Seite online ist</div>
+  <div class="do">
+   <h1 style="font-size:88px">Jetzt am Handy mitmachen</h1>
+   <div><b>Rechnen</b>Lohnt sich das Kraftwerk? Zins, Baukosten und Strompreis selbst einstellen.</div>
+   <div><b>Entscheiden</b>Kriterien gewichten und sehen, wer gewinnt.</div>
+   <div><b>Quiz</b>Zwölf Fragen zu Energie und BWL.</div>
+   <div class="url" id="urltxt"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 18 Quellen -->
+<section class="slide" data-t="Befragung, Recherche">
+ <h2>Quellen: Befragung und Recherche</h2>
+ <div class="fill" style="grid-template-columns:1fr 1fr 1fr;gap:48px;font-size:22px;line-height:1.35;align-content:start">
+  <div><h3 style="font-size:30px;margin-bottom:8px">Befragung Atomkraft</h3>
+   <ol class="src" style="columns:1;font-size:22px">
+    <li>Umweltbundesamt: Fachliche Antworten aus Sicht des Umweltbundesamtes, Stand 1. Dezember 2026. Mit Belegen u. a. aus Standortauswahlgesetz, Endlagersicherheitsanforderungsverordnung, GRS, OECD/NEA (2021), Pistner et al. (2026), IEA/OECD-NEA (2020), Bundestagsdrucksache 21/7609</li>
+    <li>Kerntechnik Deutschland e. V. (KernD): Antworten auf den Fragebogen, 2026</li>
+   </ol></div>
+  <div><h3 style="font-size:30px;margin-bottom:8px">Recherche Atomkraft</h3>
+   <ol class="src" style="columns:1;font-size:22px" start="3">
+    <li>BASE: Radioaktive Abfälle, Mengen und Wärmeentwicklung</li>
+    <li>BGE: Abfallarten und Volumen</li>
+    <li>BUND: Atommüll in Deutschland</li>
+    <li>OECD/NEA und IAEA: Uranium 2026 (Red Book)</li>
+    <li>World Nuclear Association: Uranabbau, Rückstände, Sanierungskosten</li>
+    <li>Quarks: Uran als Rohstoff und Uranabbau</li>
+    <li>Bundesamt für Strahlenschutz: Strahlung und ihre Wirkung</li>
+   </ol></div>
+  <div><h3 style="font-size:30px;margin-bottom:8px">Seminararbeit Wasserkraft</h3>
+   <ol class="src" style="columns:1;font-size:22px" start="10">
+    <li>Uniper: Broschüre „Kraftwerksgruppe Main“ (uniper.energy)</li>
+    <li>Uniper: Biodiversität, Kosten von „Catch &amp; Carry“ (uniper.energy)</li>
+    <li>Umweltbundesamt: Nutzung der Wasserkraft (Website)</li>
+    <li>Radinger et al. (2022): Fischsterblichkeit an Turbinen, Conservation Biology</li>
+    <li>Stadt+Werk (2016) und Kerstin Celina (2023): Modernisierung und Fischaufstieg Rothenfels</li>
+   </ol></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Quellen">
+ <h2>Quellen: Vergleichsdaten und Lehrplan</h2>
+ <ol class="src">
+  <li>ISB Bayern: LehrplanPLUS Fachoberschule, Betriebswirtschaftslehre 11, 12 und 13 (lehrplanplus.bayern.de)</li>
+  <li>IPCC (2014): Fifth Assessment Report, WG III, Annex III, Lebenszyklus-Emissionen</li>
+  <li>bpb: Die Zukunft der Kernenergie (CO₂-Werte, Kostenüberschreitungen)</li>
+  <li>OECD NEA / EPRI (2025): The Costs of Generating Electricity 2025</li>
+  <li>American Nuclear Society (2026): Zusammenfassung der NEA/EPRI-Kostenspannen</li>
+  <li>Euronews (2024): Hinkley Point C könnte bis zu 46 Mrd. Pfund kosten</li>
+  <li>Building (2026): Hinkley Point C geht erst 2030 in Betrieb</li>
+  <li>BASE (2022): Zeitplan der Endlagersuche, 2046 bis 2068</li>
+  <li>Ärzteblatt / Öko-Institut: Endlagersuche könnte Jahrzehnte länger dauern</li>
+  <li>Berliner Zeitung: Zeitbedarf für Bau und Einlagerung nach der Standortwahl</li>
+  <li>evangelisch.de (2024): Arbeitsstand der BGE, Abfallmengen</li>
+  <li>Fraunhofer ISE: Stromgestehungskosten Erneuerbare Energien (Methode)</li>
+ </ol>
+ <div class="panel" style="margin-top:auto"><b>Mit KI erstellt:</b> Diese Website mit Texten, Grafiken, Rechner und Quiz wurde mit künstlicher Intelligenz gebaut (Claude von Anthropic). Die Zahlen stammen aus den oben genannten Quellen.</div>
+ <p class="small">Stand: Dezember 2026. Rechenwerte sind vereinfachte Annahmen zu Lernzwecken. Links zu allen Quellen auf der Mitmach-Seite.</p>
+</section>
+
+<footer id="bar">
+ <div class="nav"><button type="button" id="prev" aria-label="Vorherige Folie">←</button><button type="button" id="next" aria-label="Nächste Folie">→</button><button type="button" id="auto" aria-pressed="true">Automatisch</button><button type="button" id="fs">Vollbild</button></div>
+ <div class="mid"><div class="dots" id="dots"></div><div id="prog"><i></i></div></div>
+ <div class="rt"><div class="mini"><span>Mitmachen:<br><b>Rechner und Quiz</b></span><div id="qrs"></div></div></div>
+</footer>
+</div>
+
+<script src="qr.js"></script>
+<script src="shared.js"></script>
+<script>
+{
+const A=window.AW, fmt=A.fmt, $=id=>document.getElementById(id);
+const stage=$('stage');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ---- Inhalte aus Daten ---- */
+const tl=[[2023,'Letzte AKW abgeschaltet','gr','up'],[2031,'Ursprünglich im Gesetz','gr','dn'],[2046,'Frühester Standort (BGE)','','up'],[2068,'Späteres Szenario (BGE)','','dn'],[2074,'Schätzung Öko-Institut','','up']];
+const yx=y=>(y-2020)/60*100;
+$('tl').innerHTML='<div class="ax"></div><div class="span" style="left:'+yx(2046)+'%;width:'+(yx(2074)-yx(2046))+'%"></div>'+tl.map(([y,t,c,p])=>`<div class="m ${c} ${p}" style="left:${yx(y)}%"><i></i><div><b>${y}</b>${t}</div></div>`).join('');
+
+const co2=[['Kohle',820,''],['Erdgas',490,''],['Photovoltaik',48,''],['Kernenergie',12,'a'],['Wind auf See',12,'']];
+$('co2').innerHTML=co2.map(([n,v,c])=>`<div class="row ${c}"><span>${n}</span><div class="bar" style="width:${Math.max(.5,v/820*100)}%"></div><span class="v">${fmt(v)} g</span></div>`).join('');
+const rng=[['Atom, bestehend',39,64,'a'],['Atom, Neubau',95,168,'a'],['Wind an Land',36,141,''],['Photovoltaik',33,149,'']];
+$('rng').innerHTML=rng.map(([n,a,b,c])=>`<div class="row ${c}"><span>${n}</span><div class="tr"><i style="left:${a/2}%;width:${(b-a)/2}%"></i></div><span class="v">${a}–${b}</span></div>`).join('');
+
+const ur=[['Bedarf 2024',64584,64584],['Produktion 2024',61924,61924],['Bedarf 2030',66835,81768],['Bedarf 2040',83001,110738],['Bedarf 2050',84765,143857]];
+const US=150000;
+$('uran').innerHTML=ur.map(([n,lo,hi],k)=>`<div class="urow"><span>${n}</span><div class="tr"><i style="left:0;width:${lo/US*100}%;background:${k===1?'#6c7c79':'#c4421a'}"></i>${hi>lo?`<i style="left:${lo/US*100}%;width:${(hi-lo)/US*100}%;background:#c4421a;opacity:.35"></i>`:''}</div><span class="v">${hi>lo?fmt(lo/1000)+'–'+fmt(hi/1000)+' Tsd. t':fmt(lo)+' t'}</span></div>`).join('');
+const pr=[['Kasachstan',38],['Kanada',22],['Namibia',12],['Australien',8],['Usbekistan',8],['andere',12]];
+$('prod').innerHTML=pr.map(([n,v])=>`<div class="prow"><span>${n}</span><div class="t"><i style="width:${v/38*100}%;${n==='andere'?'background:#6c7c79':''}"></i></div><b>${v} %</b></div>`).join('');
+const r=A.both(A.DEF), cls=x=>x>=0?'pos':'neg', yrs=x=>isFinite(x)&&x<200?fmt(x,0)+' Jahre':'nie';
+const rows=[
+ ['Gewinn pro Jahr <span class="tag">12</span>',`<span class="${cls(r.a.gew)}">${fmt(r.a.gew/1e6,1)} Mio. €</span>`,`<span class="${cls(r.w.gew)}">${fmt(r.w.gew/1e6,1)} Mio. €</span>`],
+ ['Rentabilität <span class="tag">12</span>',fmt(r.a.rent*100,1)+' %',fmt(r.w.rent*100,1)+' %'],
+ ['Amortisation <span class="tag">12</span>',yrs(r.a.amort),yrs(r.w.amort)],
+ ['Stromkosten je kWh <span class="tag">13</span>',fmt(r.a.lc.total/10,1)+' ct',fmt(r.w.lc.total/10,1)+' ct'],
+ ['Kapitalwert <span class="tag">13</span>',`<span class="${cls(r.a.npv)}">${fmt(r.a.npv/1e6)} Mio. €</span>`,`<span class="${cls(r.w.npv)}">${fmt(r.w.npv/1e6)} Mio. €</span>`]
+];
+$('kz').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td></tr>`).join('');
+$('ann').textContent=`Annahmen: Zins ${fmt(A.DEF.zins)} %, Strompreis ${fmt(A.DEF.preis)} €/MWh, Atomkraft ${fmt(A.DEF.aCapex)} €/kW und ${A.DEF.aBau} Jahre Bauzeit, Wasserkraft ${fmt(A.DEF.wCapex)} €/kW plus ${A.DEF.wEco} % Ökologie-Anteil wie in Rothenfels, 4 Jahre Bauzeit. Am Handy lassen sich alle Werte ändern.`;
+const share=Math.round(r.a.lc.kap/r.a.lc.total*100);
+$('l1').textContent=`In unserer Rechnung sind ${share} % der Kosten eines neuen Kernkraftwerks Kapital und Zinsen. Umweltbundesamt und Branche bestätigen das.`;
+
+/* Zins-Diagramm */
+{
+ const W=1000,H=620,L=90,R=40,T=30,B=70,zs=[];for(let z=2;z<=10.001;z+=.5)zs.push(z);
+ const pts=zs.map(z=>{const x=A.both({...A.DEF,zins:z});return[z,x.a.lc.total,x.w.lc.total];});
+ const ymax=Math.ceil(Math.max(...pts.map(p=>p[1]))/50)*50;
+ const X=z=>L+(z-2)/8*(W-L-R), Y=v=>T+(1-v/ymax)*(H-T-B);
+ let s='';
+ for(let v=0;v<=ymax;v+=50)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3eae8" stroke-width="2"/><text x="${L-14}" y="${Y(v)+9}" text-anchor="end" font-size="24" fill="#4b5c59">${v}</text>`;
+ for(let z=2;z<=10;z+=2)s+=`<text x="${X(z)}" y="${H-B+38}" text-anchor="middle" font-size="24" fill="#4b5c59">${z} %</text>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${Y(A.DEF.preis)}" y2="${Y(A.DEF.preis)}" stroke="#13201f" stroke-width="3" stroke-dasharray="10 8"/><text x="${L+12}" y="${Y(A.DEF.preis)-12}" font-size="24" fill="#13201f" style="paint-order:stroke;stroke:#fff;stroke-width:6px">Strompreis ${A.DEF.preis} €/MWh</text>`;
+ const line=(k,c)=>`<polyline fill="none" stroke="${c}" stroke-width="8" stroke-linejoin="round" points="${pts.map(p=>X(p[0])+','+Y(p[k])).join(' ')}"/>`;
+ s+=line(1,'#c4421a')+line(2,'#0b7a80');
+ const la=pts[pts.length-1];
+ s+=`<text x="${X(10)-8}" y="${Y(la[1])-18}" text-anchor="end" font-size="28" font-weight="600" fill="#c4421a" style="paint-order:stroke;stroke:#fff;stroke-width:6px">Atomkraft</text><text x="${X(10)-8}" y="${Y(la[2])+42}" text-anchor="end" font-size="28" font-weight="600" fill="#0b7a80" style="paint-order:stroke;stroke:#fff;stroke-width:6px">Wasserkraft</text>`;
+ s+=`<text x="${L}" y="${T-4}" font-size="22" fill="#4b5c59">€ je MWh</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="22" fill="#4b5c59">Zinssatz</text>`;
+ $('zchart').innerHTML=s;
+ const at=z=>A.both({...A.DEF,zins:z});const z3=at(3),z9=at(9);
+ $('ztext').innerHTML=`<p>Bei <b>3 %</b> Zins kostet Atomstrom <b style="color:#c4421a">${fmt(z3.a.lc.total/10,1)} ct</b> je kWh, bei <b>9 %</b> schon <b style="color:#c4421a">${fmt(z9.a.lc.total/10,1)} ct</b>.</p><p>Bei Wasserkraft steigt der Preis im selben Bereich von ${fmt(z3.w.lc.total/10,1)} auf ${fmt(z9.w.lc.total/10,1)} ct.</p><p class="q">„Ein großer Teil der Gesamtkosten fällt bereits an, bevor eine einzige Kilowattstunde Strom produziert wird.“<cite>KernD, Frage 4</cite></p><p class="q">„Lange Bauzeiten und Verzögerungen erhöhen die Zinslast, bevor Stromerlöse entstehen.“<cite>Umweltbundesamt, Frage 4</cite></p>`;
+}
+
+/* Nutzwertanalyse nach Profilen */
+$('nwa').innerHTML=Object.entries(A.presets).map(([n,w])=>{const s=A.nwa(r,w);const win=s.A>s.B?'Atomkraft':'Wasserkraft';return `<div class="r"><div class="who">${n}<small>vorn: ${win}</small></div><div class="bars"><div class="bb"><div class="t"><i style="width:${s.A*10}%;background:#c4421a"></i></div><span style="color:#c4421a">${fmt(s.A,1)}</span></div><div class="bb"><div class="t"><i style="width:${s.B*10}%;background:#0b7a80"></i></div><span style="color:#0b7a80">${fmt(s.B,1)}</span></div></div></div>`;}).join('');
+
+/* QR-Codes */
+const target=new URL('mitmachen/',location.href).href;
+if(A.isPublic){A.qr($('qrs'),target);A.qr($('qrb'),target);$('urltxt').textContent=target.replace(/^https?:\/\//,'').replace(/\/$/,'');}
+else{$('qrs').parentElement.hidden=true;}
+
+/* ---- Folien-Steuerung ---- */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+$('dots').innerHTML=slides.map((s,i)=>`<button type="button" aria-label="${s.dataset.t}" data-i="${i}"></button>`).join('');
+function show(i){
+ cur=(i+slides.length)%slides.length;
+ slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ [...$('dots').children].forEach((d,k)=>d.setAttribute('aria-current',String(k===cur)));
+ t0=Date.now();
+ try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+const DUR=18000,IDLE=45000;let t0=Date.now(),auto=true,lastUser=0;
+function user(){lastUser=Date.now();}
+$('prev').onclick=()=>{user();show(cur-1);};
+$('next').onclick=()=>{user();show(cur+1);};
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b){user();show(+b.dataset.i);}};
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));t0=Date.now();};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();user();show(cur+1);}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();user();show(cur-1);}
+ else if(e.key==='f'||e.key==='F')$('fs').click();
+ else if(e.key==='p'||e.key==='P')$('auto').click();
+});
+setInterval(()=>{
+ const paused=!auto||Date.now()-lastUser<IDLE;
+ const p=paused?0:(Date.now()-t0)/DUR;
+ $('prog').firstElementChild.style.width=Math.min(100,p*100)+'%';
+ if(paused){t0=Date.now();return;}
+ if(p>=1)show(cur+1);
+},200);
+const h=parseInt(location.hash.slice(1),10);show(h>0&&h<=slides.length?h-1:0);
+}
+</script>
+</body>
+</html>
